@@ -1,21 +1,26 @@
-meme_dict = {
-            "CRINGE": "Coś wyjątkowo dziwnego lub zawstydzającego",
-            "LOL": "Częsta reakcja na coś zabawnego",
-            }
+import discord
+from discord.ext import commands
 
-word = input("Wpisz słowo, którego nie rozumiesz: ").upper()
+intents = discord.Intents.default()
+intents.message_content = True
 
+bot = commands.Bot(command_prefix='$', intents=intents)
 
-if word in meme_dict.keys():
-    print('to słowo oznacza:')
-    print(meme_dict[word])
-else:
-    print('Nie ma takiego słowa, mozesz je dodać')
-    for i in range(5):
-        head= input('wpisz jakie słowo dodajesz')
-        body = input('wpisz jego znaczenie:')
-        meme_dict[head]=body
-        print('dodano nowe slowo do słownika!')
-        print(head, ':', body)
-    
-    
+@bot.event
+async def on_ready():
+    print(f'Zalogowaliśmy się jako {bot.user}')
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Cześć, jestem bot{bot.user}!')
+
+@bot.command()
+async def heh(ctx, count_heh = 5):
+    await ctx.send("he" * count_heh)
+
+@bot.command()
+async def add(ctx, left: int, right: int):
+    """Adds two numbers together."""
+    await ctx.send(left + right)
+
+bot.run("MTQ0NzE4NTY0MjQ4MzM1NTY3OA.GHAgN-.Jy-o820bh2nyoaWOB7DFNpuNnsqHwVvpsq9YHg")
